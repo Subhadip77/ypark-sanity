@@ -176,12 +176,25 @@ export function ComponentsSection() {
                   </p>
                 </Card>
               </Group>
-              <Group title="Card (lg, large hierarchy)">
+              <Group title="Card (large hierarchy)">
                 <Card size="lg">
                   <p className="text-h3 font-semibold">Large card</p>
                   <p className="mt-2 text-small text-(--fg-muted)">
                     A page uses at most two card styles, with different radii by
                     hierarchy.
+                  </p>
+                </Card>
+              </Group>
+              <Group title="Card (interactive, holds a link)">
+                <Card interactive>
+                  <a
+                    href="/parking-owners/"
+                    className="link-underline text-body font-medium text-(--link)"
+                  >
+                    Read the YPartner page
+                  </a>
+                  <p className="mt-1 text-small text-(--fg-muted)">
+                    Hover or focus inside to see the raised ring.
                   </p>
                 </Card>
               </Group>
@@ -254,6 +267,95 @@ export function ComponentsSection() {
               <li>One colour per headline, no accented words.</li>
             </ul>
           </Prose>
+        </Container>
+      </Section>
+
+      <Section tone="dark" id="components-dark">
+        <Container className="flex flex-col gap-10">
+          <div className="flex flex-col gap-3">
+            <h2 className="text-h2 font-semibold">Components on dark</h2>
+            <p className="max-w-[68ch] text-small text-(--fg-muted)">
+              Every surface primitive reads its colours and rings from the tone
+              scope, so the same components work on ink-900 without overrides.
+              Errors keep error-fg on error-bg so contrast holds on dark.
+            </p>
+          </div>
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="flex flex-col gap-5">
+              <Group title="Card (large hierarchy)">
+                <Card size="lg">
+                  <p className="text-h3 font-semibold">Large card</p>
+                  <p className="mt-2 text-small text-(--fg-muted)">
+                    Ink-800 surface with the dark hairline ring.
+                  </p>
+                </Card>
+              </Group>
+              <Field
+                id="demo-dark-name"
+                label="Your name"
+                hint="As it should appear on replies."
+              >
+                <Input id="demo-dark-name" placeholder="Enter your name" />
+              </Field>
+              <Field
+                id="demo-dark-email"
+                label="Work email"
+                required
+                error="Enter an email address like name@company.com."
+              >
+                <Input
+                  id="demo-dark-email"
+                  type="email"
+                  invalid
+                  defaultValue="not-an-email"
+                />
+              </Field>
+              <Field id="demo-dark-org" label="Organisation">
+                <Input
+                  id="demo-dark-org"
+                  disabled
+                  defaultValue="Sample organisation"
+                />
+              </Field>
+            </div>
+            <div className="flex flex-col gap-5">
+              <Group title="Prose">
+                <Prose>
+                  <p>
+                    YPartner is live on the Google Play Store. Owners and
+                    operators run their lot from a phone.
+                  </p>
+                  <p>
+                    Links on dark use brand-300; see{" "}
+                    <a href="/blog/">the blog</a> for updates.
+                  </p>
+                </Prose>
+              </Group>
+              <Group title="Card (interactive, holds a link)">
+                <Card interactive>
+                  <a
+                    href="/parking-owners/"
+                    className="link-underline text-body font-medium text-(--link)"
+                  >
+                    Read the YPartner page
+                  </a>
+                  <p className="mt-1 text-small text-(--fg-muted)">
+                    Hover or focus inside to see the raised ring.
+                  </p>
+                </Card>
+              </Group>
+            </div>
+          </div>
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-h3 font-semibold">Accordion</h3>
+              <Accordion items={ACCORDION_ITEMS} defaultOpenId="one" />
+            </div>
+            <div className="flex flex-col gap-4">
+              <h3 className="text-h3 font-semibold">Tabs</h3>
+              <Tabs items={TAB_ITEMS} label="Sample audience on dark" />
+            </div>
+          </div>
         </Container>
       </Section>
     </>

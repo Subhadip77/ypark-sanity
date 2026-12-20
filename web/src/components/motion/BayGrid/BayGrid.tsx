@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export type BayGridProps = {
@@ -22,7 +24,8 @@ function bayDelays(rows: number, cols: number, seed: number) {
   return delays;
 }
 
-/* The bay-grid motif (doc 04, section 10): rounded parking-bay rectangles as lines and soft fills. */
+/* The bay-grid motif (doc 04, section 10): rounded parking-bay rectangles as lines and soft fills.
+   With loop on, the CSS animation only runs while the grid is on-screen and the tab is visible. */
 export function BayGrid({
   rows = 4,
   cols = 6,
@@ -36,16 +39,41 @@ export function BayGrid({
   const gap = 10;
   const width = cols * cellWidth + (cols - 1) * gap;
   const height = rows * cellHeight + (rows - 1) * gap;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!loop) return;
+    const node = svgRef.current;
+    if (!node) return;
+    let inView = false;
+    const update = () => setRunning(inView && !document.hidden);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        update();
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(node);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [loop]);
 
   return (
     <svg
+      ref={svgRef}
       aria-hidden="true"
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
       className={cn(
         "max-w-full",
-        loop && "bay-grid-loop is-running",
+        loop && "bay-grid-loop",
+        running && "is-running",
         className,
       )}
     >
