@@ -30,8 +30,21 @@ test("mobile nav opens from the menu button and closes on Escape", async ({
   await expect(
     dialog.getByRole("link", { name: /YPartner/ }).first(),
   ).toBeVisible();
+  for (let i = 0; i < 25; i += 1) await page.keyboard.press("Tab");
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Boolean(
+          document
+            .querySelector('[role="dialog"]')
+            ?.contains(document.activeElement),
+        ),
+      ),
+    )
+    .toBe(true);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
 });
 
 test("design page hides skip link until focused", async ({
