@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* The single source of truth for design values (doc 04). Change brand blue here only. */
+@theme {
+  /* Colour */
+  --color-ink-950: #050a18;
+  --color-ink-900: #0a1128;
+  --color-ink-800: #111b3b;
+  --color-ink-700: #1b2750;
+  --color-brand-50: #f2f6ff;
+  --color-brand-100: #e3ecff;
+  --color-brand-300: #7da2ff;
+  --color-brand-500: #3a70ff;
+  --color-brand-600: #1f5bff; /* PLACEHOLDER until D-06 */
+  --color-brand-700: #1648d6;
+  --color-violet-500: #7c5cff;
+  --color-cyan-400: #2bd4f0;
+  --color-slate-300: #a7b1c8;
+  --color-slate-400: #8a93a8;
+  --color-slate-500: #5b6478;
+  --color-canvas: #ffffff;
+  --color-mist: #f6f8fc;
+  --color-live: #12b76a;
+  --color-soon-bg: #eef2ff;
+  --color-soon-fg: #4338ca;
+  --color-error-bg: #fef3f2;
+  --color-error-fg: #b42318;
+
+  /* Type */
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Noto Sans", sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-lead: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* Radius (nested radius = outer radius minus padding) */
+  --radius-xs: 6px; /* chips, tiny controls */
+  --radius-sm: 10px; /* buttons, inputs */
+  --radius-md: 14px; /* cards */
+  --radius-lg: 20px; /* feature panels, mockup frames */
+  --radius-xl: 36px; /* phone frame */
+
+  /* Elevation: ring + layered shadow. Cards use a ring, not a heavy shadow */
+  --shadow-ring: 0 0 0 1px rgb(10 17 40 / 0.08);
+  --shadow-ring-dark: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --shadow-sm:
+    0 0 0 1px rgb(10 17 40 / 0.06), 0 1px 2px rgb(10 17 40 / 0.04),
+    0 6px 16px -8px rgb(10 17 40 / 0.1);
+  --shadow-md:
+    0 0 0 1px rgb(10 17 40 / 0.06), 0 2px 4px rgb(10 17 40 / 0.04),
+    0 16px 32px -12px rgb(10 17 40 / 0.16);
+  --shadow-lg:
+    0 0 0 1px rgb(10 17 40 / 0.06), 0 4px 8px rgb(10 17 40 / 0.04),
+    0 32px 64px -20px rgb(10 17 40 / 0.28);
+  --shadow-brand:
+    0 1px 2px rgb(14 42 128 / 0.4), 0 8px 20px -6px rgb(31 91 255 / 0.5);
+  --shadow-error: 0 0 0 1px #b42318;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --duration-hero: 900ms;
+
+  /* Layout */
+  --container: 1200px;
+  --container-wide: 1320px;
+  --section-y: clamp(
+    3.5rem,
+    2.5rem + 3.5vw,
+    6rem
+  ); /* 56px to 96px. Do not exceed */
+  --header-h: 64px;
+}
+
+/* Gradient, glint and highlight values consumed by utility classes in globals.css.
+   Kept here so globals.css and components never carry raw colours (owner rule for P1). */
+:root {
+  --mesh-blue: rgb(58 112 255 / 0.55);
+  --mesh-violet: rgb(124 92 255 / 0.36);
+  --mesh-cyan: rgb(43 212 240 / 0.18);
+  --gradient-mesh:
+    radial-gradient(60% 55% at 78% 8%, var(--mesh-blue), transparent 62%),
+    radial-gradient(45% 45% at 96% 58%, var(--mesh-violet), transparent 62%),
+    radial-gradient(38% 38% at 52% -4%, var(--mesh-cyan), transparent 62%);
+  --highlight-top: rgb(255 255 255 / 0.16);
+  --sheen: rgb(255 255 255 / 0.32);
+  --spotlight: rgb(58 112 255 / 0.14);
+  --glass: rgb(255 255 255 / 0.08);
+  --live-pulse: rgb(18 183 106 / 0.35);
+}
+
+/* Tone scopes: a section sets data-tone and everything inside adapts */
+:root,
+[data-tone="light"] {
+  --bg: var(--color-canvas);
+  --fg: var(--color-ink-900);
+  --fg-muted: var(--color-slate-500);
+  --hairline: rgb(10 17 40 / 0.08);
+  --surface: var(--color-canvas);
+  --surface-ring: var(--shadow-sm);
+  --control-ring: var(--shadow-ring);
+  --link: var(--color-brand-600);
+}
+[data-tone="mist"] {
+  --bg: var(--color-mist);
+}
+[data-tone="dark"] {
+  --bg: var(--color-ink-900);
+  --fg: #fff;
+  --fg-muted: var(--color-slate-300);
+  --hairline: rgb(255 255 255 / 0.1);
+  --surface: var(--color-ink-800);
+  --surface-ring: var(--shadow-ring-dark);
+  --control-ring: var(--shadow-ring-dark);
+  --link: var(--color-brand-300);
+}

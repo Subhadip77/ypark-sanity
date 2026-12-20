@@ -38,20 +38,16 @@ You MAY without approval: read files, analyse, explain, draft proposals in chat,
 - The retired line "Parking in India, finally organized." must not appear anywhere.
 
 ## 5. Repository map (target)
+Monorepo with two independent packages, no npm workspaces (D-18): `web/` (Next.js site) and `studio/` (Sanity Studio, deployed standalone). The root `package.json` only delegates scripts to both packages; run npm commands with the package path, e.g. `npm --prefix web run build`.
 ```
-AGENTS.md  CLAUDE.md  README.md  .env.example
+package.json  .nvmrc             root script delegation, Node 24
+AGENTS.md  CLAUDE.md  README.md  .env.example (pointer to web/.env.example and studio/.env.example)
 .claude/settings.json            permission rules for Claude Code
 .github/                         CI, PR template, CODEOWNERS
 docs/                            all documents, registers, templates
-public/                          static assets (images, favicons)
 scripts/                         repo checks (placeholders, tokens, images, claims)
-src/app/                         routes (App Router), api routes, Studio route
-src/components/                  ui, layout, sections, motion, mockups
-src/lib/                         sanity client, queries, seo, forms, utils
-src/sanity/                      schema types, desk structure
-src/styles/                      tokens.css, globals
-tests/                           Playwright end-to-end and axe checks
-sanity.config.ts  sanity.cli.ts  next.config.ts  tailwind via CSS (v4)
+web/                             Next.js app: src/app, src/components, src/lib, src/styles, tests, next.config.ts
+studio/                          Sanity Studio: schemaTypes, sanity.config.ts, sanity.cli.ts
 ```
 Full tree with responsibilities: `docs/03-repo-structure-and-cicd.md`.
 
@@ -85,7 +81,7 @@ Text, images, FAQs, blog posts, legal pages and product status are edited in San
 Phase approved, branch reviewed and merged by a human, CI green, preview deployment checked at 375 px and 1280 px, accessibility and SEO checks pass, claims and image registers updated, change log written, no placeholder text, no console errors.
 
 ## 10. Current state (update with every release)
-- Status: documentation pack only. Nothing is built. Next step: P0 (`docs/09-build-plan.md`).
+- Status: P1 design system and shell done on `feat/P1-design-system` (branched from `feat/P0-bootstrap`; draft for review): tokens, UI primitives, layout shell, icons, motion helpers, coded mockups and `/_design` living style guide. Next step after P0/P1 merge: P2 Sanity (`docs/09-build-plan.md`).
 - Open decisions are listed in `docs/decisions.md` (hosting, logo and brand blue, lead storage, analytics, blog cadence, image tool).
 - Images: the Owner generates images outside this repo from `docs/08-image-prompt-library.md`. Until a file arrives, use the placeholder system described there. Never generate or download substitute images yourself.
 

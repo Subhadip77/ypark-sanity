@@ -1,9 +1,8 @@
-# Replace @OWNER-USERNAME with the real GitHub handle(s) when the repository is created.
-# Until a Tech Lead exists, the Owner reviews everything.
-*                         @OWNER-USERNAME
-/docs/                    @OWNER-USERNAME
-/AGENTS.md                @OWNER-USERNAME
-/.github/                 @OWNER-USERNAME
-/.claude/                 @OWNER-USERNAME
-/src/styles/tokens.css    @OWNER-USERNAME
-/src/sanity/              @OWNER-USERNAME
+# Owner reviews everything. No Tech Lead yet; add handles here when that changes.
+*                         @Subhadip77
+/docs/                    @Subhadip77
+/AGENTS.md                @Subhadip77
+/.github/                 @Subhadip77
+/.claude/                 @Subhadip77
+/web/src/styles/tokens.css @Subhadip77
+/studio/                  @Subhadip77

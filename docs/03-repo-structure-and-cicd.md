@@ -1,9 +1,13 @@
 # 03. Repository structure and CI/CD (v0.1)
 
 ## 1. Folder structure (target after P0 to P2)
+
+**Monorepo layout note (P0, decision D-18).** The repo has two independent npm packages with their own `package.json`, lockfile and `node_modules`: `web/` (the Next.js site) and `studio/` (the Sanity Studio, deployed separately with `sanity deploy`, not embedded at `/studio`). There are no npm workspaces; the root `package.json` only delegates scripts with `npm --prefix web` / `npm --prefix studio`. Root files are `package.json`, `.nvmrc` (Node 24), docs, `scripts/`, `.github/`, `.claude/`, and `.env.example`, which points to `web/.env.example` and `studio/.env.example`. In the tree below, the `src/`, `public/`, `tests/`, `next.config.ts`, `tsconfig.json` lines belong to `web/`, the `sanity*.ts` and `src/sanity/` lines belong to `studio/` (as `schemaTypes/`), and the `scripts/` directory stays at the root. Env vars for the web app live in `web/.env.local`; Studio vars use the `SANITY_STUDIO_` prefix in `studio/.env.local`.
+
 ```
 ypark-website/
-├─ AGENTS.md  CLAUDE.md  README.md  .env.example  .nvmrc
+├─ package.json  .nvmrc            root script delegation (no workspaces)
+├─ AGENTS.md  CLAUDE.md  README.md  .env.example (pointer)
 ├─ .claude/settings.json
 ├─ .github/
 │  ├─ workflows/ci.yml
@@ -86,9 +90,9 @@ Rules:
 - Commit style: `P3: short description`. Squash merge.
 
 ## 3. CI (see `.github/workflows/ci.yml`)
-On every PR: PR hygiene, install with `npm ci`, lint, typecheck, unit tests, repo checks (`npm run check`), production build, gitleaks secret scan.
+On every PR: PR hygiene, install each package from its own lockfile (`npm ci --prefix web` and `npm ci --prefix studio`), lint, typecheck, unit tests, repo checks (`npm run check`), `npm audit` (web blocks on high; Studio advisories report only while Sanity 7.1.0 has no non-breaking fix), production build of `web/`, gitleaks secret scan. The root scripts (`npm run lint`, `typecheck`, `test`, `check`, `build`) delegate to both packages.
 Added in P8 once a preview URL exists: Playwright end-to-end, axe accessibility scan on every route, Lighthouse CI with budgets from `AGENTS.md`, broken-link check.
-CI never needs secrets. The build must succeed with only public env values. Pages that need Sanity data at build time use the public project ID and dataset (read-only, public dataset) so the build works in CI.
+CI never needs secrets. The build must succeed with only public env values. Pages that need Sanity data at build time use the public project ID and dataset (read-only, public dataset) so the build works in CI. `main` builds `web/` on Vercel with project root `web/`; the Studio is deployed separately.
 
 ## 4. Environments
 | Env | Sanity dataset | Vercel | Notes |

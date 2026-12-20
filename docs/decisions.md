@@ -20,8 +20,31 @@ Status: DECIDED, RECOMMENDED (agent may proceed, Owner can overrule), OPEN (bloc
 | D-14 | Legal pages (privacy, terms, cookie) reviewed by a lawyer before launch | OPEN | Agent drafts structure only. DPDP Act applies to form data |
 | D-15 | Founders section on About with names and photos | OPEN | Only with Owner-supplied photos and approved bios |
 | D-16 | Pre-approved image tool and its commercial-use terms | OPEN | Record the tool and terms in image register for every image |
-| D-17 | Exact package versions | TO RECORD IN P0 | Run `npm view`, install, list versions here |
+| D-17 | Exact package versions | RECORDED IN P0, UPDATED IN P1 | See version log below (P1 added motion, clsx, tailwind-merge) |
+| D-18 | Monorepo layout: two independent packages, `web/` (Next.js) and `studio/` (Sanity Studio deployed standalone), no npm workspaces; root `package.json` only delegates scripts. No Studio route inside the web app | DECIDED (Owner, 2026-12-20) | Supersedes the embedded-at-`/studio` description in docs 02 and 06 |
+| D-19 | Tailwind v4 wired through the `@tailwindcss/turbopack` loader in `web/next.config.ts` (Next 16.5.3 scaffold default) instead of `@tailwindcss/postcss` | DECIDED (Owner, 2026-12-20) | Allowed-package variant; revisit if Turbopack CSS integration changes |
+| D-20 | Node version: 24 (`.nvmrc`), `@types/node` 24.x | DECIDED (Owner, 2026-12-20) | Needed by Vitest 5 and current LTS |
 
-## Version log (fill in during P0)
+## Version log (recorded in P0, updated in P1, 2026-12-20)
 | Package | Version | Date |
 |---|---|---|
+| next | 16.5.3 | 2026-12-20 |
+| react / react-dom | 19.3.1 | 2026-12-20 |
+| tailwindcss / @tailwindcss/turbopack | 4.3.3 | 2026-12-20 |
+| typescript (web) | 5.9.3 | 2026-12-20 |
+| eslint (web and studio) | 10.17.0 | 2026-12-20 |
+| eslint-config-next | 16.5.3 | 2026-12-20 |
+| prettier | 3.10.3 | 2026-12-20 |
+| prettier-plugin-tailwindcss | 0.8.1 | 2026-12-20 |
+| vitest | 5.1.2 | 2026-12-20 |
+| @playwright/test | 1.66.1 | 2026-12-20 |
+| motion (P1) | 15.0.3 | 2026-12-20 |
+| clsx (P1) | 2.1.1 | 2026-12-20 |
+| tailwind-merge (P1) | 3.7.3 | 2026-12-20 |
+| @axe-core/playwright | 4.14.1 | 2026-12-20 |
+| @types/node | 24.19.5 | 2026-12-20 |
+| @types/react / @types/react-dom | 19.3.4 / 19.3.0 | 2026-12-20 |
+| sanity / @sanity/vision | 7.1.0 | 2026-12-20 |
+| @sanity/eslint-config-studio | 7.0.0 | 2026-12-20 |
+| styled-components | 6.7.0 | 2026-12-20 |
+| typescript (studio) | 6.0.3 | 2026-12-20 |
