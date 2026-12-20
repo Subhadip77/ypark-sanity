@@ -1,9 +1,5 @@
-# Sanity Clean Content Studio
+# studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+Sanity Studio for the YPark website, deployed separately from the web app. Project rules are in [`../AGENTS.md`](../AGENTS.md); content model is in [`../docs/06-sanity-content-model.md`](../docs/06-sanity-content-model.md).
 
-Now you can do the following things:
-
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+Environment variable names are listed in `.env.example`; copy it to `.env.local` (never commit real values). Studio variables use the `SANITY_STUDIO_` prefix.
