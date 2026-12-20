@@ -24,6 +24,7 @@ Status: DECIDED, RECOMMENDED (agent may proceed, Owner can overrule), OPEN (bloc
 | D-18 | Monorepo layout: two independent packages, `web/` (Next.js) and `studio/` (Sanity Studio deployed standalone), no npm workspaces; root `package.json` only delegates scripts. No Studio route inside the web app | DECIDED (Owner, 2026-12-20) | Supersedes the embedded-at-`/studio` description in docs 02 and 06 |
 | D-19 | Tailwind v4 wired through the `@tailwindcss/turbopack` loader in `web/next.config.ts` (Next 16.5.3 scaffold default) instead of `@tailwindcss/postcss` | DECIDED (Owner, 2026-12-20) | Allowed-package variant; revisit if Turbopack CSS integration changes |
 | D-20 | Node version: 24 (`.nvmrc`), `@types/node` 24.x | DECIDED (Owner, 2026-12-20) | Needed by Vitest 5 and current LTS |
+| D-21 | Sanity data layer in `web/`: `next-sanity` 13.5.2 (pinned) and `@sanity/image-url` 2.2.0 (pinned), as listed in doc 02. Exception to doc 02 agreed in chat: `next-sanity` declares `sanity` as a peer, so npm also installs `sanity` 7.1.0 (the Studio library) into `web/`, plus `styled-components`, about 840 packages in total. No `--force` or `--legacy-peer-deps`. `web/` imports only `next-sanity` entry points meant for the app and never imports from `studio/`. Click-to-edit runs only in draft mode | DECIDED (Owner, 2026-12-20) | Reason: the alternative (a hand-written fetch layer) was rejected because it would reimplement draft preview, the preview secret check and webhook parsing. Revisit if the `sanity` peer grows the web bundle or install time. Cache Components mode: the cached fetch helper uses `'use cache'` with `cacheTag` and `cacheLife('max')`; webhook expiry uses `revalidateTag(tag, { expire: 0 })` |
 
 ## Version log (recorded in P0, updated in P1, 2026-12-20)
 | Package | Version | Date |
@@ -48,3 +49,8 @@ Status: DECIDED, RECOMMENDED (agent may proceed, Owner can overrule), OPEN (bloc
 | @sanity/eslint-config-studio | 7.0.0 | 2026-12-20 |
 | styled-components | 6.7.0 | 2026-12-20 |
 | typescript (studio) | 6.0.3 | 2026-12-20 |
+| next-sanity (P2 slice B, D-21) | 13.5.2 | 2026-12-20 |
+| @sanity/image-url (P2 slice B, D-21) | 2.2.0 | 2026-12-20 |
+| sanity (peer of next-sanity, installed in web/, D-21) | 7.1.0 | 2026-12-20 |
+| @sanity/client (transitive via next-sanity) | 8.18.0 | 2026-12-20 |
+| @sanity/visual-editing (transitive via next-sanity) | 6.2.1 | 2026-12-20 |
