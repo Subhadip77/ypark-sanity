@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Seeds the DRAFT copy from docs/07-content-seo-blog.md into the Sanity development dataset.
-// Usage: node --env-file=web/.env.local scripts/seed-sanity.mjs [--dry-run]
+// Usage: node --env-file=web/.env.local scripts/seed-sanity.mjs [--dry-run | --ndjson]
 // Writes only drafts (drafts.<id>) and only when missing, so editor work is never overwritten.
+// --ndjson writes scripts/seed-development.ndjson instead and sends nothing to Sanity.
 // Fields that doc 07 does not supply are left empty on purpose: the Owner writes them in Studio.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const DRY_RUN = process.argv.includes("--dry-run");
+const NDJSON = process.argv.includes("--ndjson");
+const NDJSON_PATH = join(ROOT, "scripts/seed-development.ndjson");
 const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET;
 const API_VERSION = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2026-01-01";
@@ -293,15 +296,27 @@ function claimIdsIn(value, found = []) {
   return found;
 }
 
+function datasetProblems() {
+  if (!DATASET) return ["NEXT_PUBLIC_SANITY_DATASET is not set."];
+  if (DATASET === "production") return ["Refusing to seed the production dataset."];
+  if (DATASET !== "development")
+    return [`Refusing to seed dataset "${DATASET}". Only "development" is allowed.`];
+  return [];
+}
+
 function targetProblems() {
   const problems = [];
   if (!PROJECT_ID) problems.push("NEXT_PUBLIC_SANITY_PROJECT_ID is not set.");
-  if (!DATASET) problems.push("NEXT_PUBLIC_SANITY_DATASET is not set.");
-  else if (DATASET === "production") problems.push("Refusing to seed the production dataset.");
-  else if (DATASET !== "development")
-    problems.push(`Refusing to seed dataset "${DATASET}". Only "development" is allowed.`);
+  problems.push(...datasetProblems());
   if (!DRY_RUN && !TOKEN) problems.push("SANITY_API_WRITE_TOKEN is not set.");
   return problems;
+}
+
+function writeNdjson(docs) {
+  writeFileSync(NDJSON_PATH, docs.map((doc) => JSON.stringify(doc)).join("\n") + "\n");
+  console.log(
+    `Wrote ${docs.length} drafts to ${relative(ROOT, NDJSON_PATH)}. Nothing was sent to Sanity.`,
+  );
 }
 
 async function writeDrafts(docs) {
@@ -329,6 +344,16 @@ async function main() {
     if (!statuses.has(claimId)) problems.push(`Unknown claim ID ${claimId} (not in docs/claims-register.md).`);
     else if (!statuses.get(claimId).startsWith("Approved")) pending.add(claimId);
   }
+  if (NDJSON) {
+    const refusals = [...problems, ...datasetProblems()];
+    if (refusals.length) {
+      console.error(refusals.map((problem) => `- ${problem}`).join("\n"));
+      process.exit(1);
+    }
+    writeNdjson(docs);
+    return;
+  }
+
   const target = targetProblems();
 
   console.log(`Target: ${PROJECT_ID ?? "(no project)"} / ${DATASET ?? "(no dataset)"}`);
