@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {claimIdRule} from '../rules/claimId'
 
 export const listItem = defineType({
   name: 'listItem',
@@ -30,10 +31,7 @@ export const listItem = defineType({
       type: 'string',
       placeholder: 'C-004',
       description: 'The claims register entry that backs this item, for example C-004.',
-      validation: (rule) =>
-        rule
-          .regex(/^C-\d{3}$/, {name: 'claim ID', invert: false})
-          .warning('Use the format C-000, for example C-004.'),
+      validation: claimIdRule,
     }),
   ],
   preview: {

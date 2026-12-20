@@ -25,6 +25,7 @@ import {audienceTab} from './objects/audienceTab'
 import {roleColumn} from './objects/roleColumn'
 import {textSection} from './objects/textSection'
 import {listItem} from './objects/listItem'
+import {startStep} from './objects/startStep'
 import {listSection} from './objects/listSection'
 import {calloutBlock} from './objects/calloutBlock'
 import {tableBlock} from './objects/tableBlock'
@@ -60,6 +61,7 @@ export const schemaTypes = [
   roleColumn,
   textSection,
   listItem,
+  startStep,
   listSection,
   calloutBlock,
   tableBlock,

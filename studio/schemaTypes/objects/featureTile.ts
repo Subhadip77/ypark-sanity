@@ -1,6 +1,5 @@
 import {defineField, defineType} from 'sanity'
-
-const CLAIM_WARNING_PATTERN = /\b(UPI|QR|no hardware|24 hours)\b/i
+import {claimIdRule} from '../rules/claimId'
 
 export const visualOptions = [
   {title: 'Entries and exits', value: 'entries-exits'},
@@ -56,19 +55,7 @@ export const featureTile = defineType({
       type: 'string',
       placeholder: 'C-005',
       description: 'The claims register entry that backs this tile, for example C-005.',
-      validation: (rule) =>
-        rule.custom((value, context) => {
-          if (value) {
-            return /^C-\d{3}$/.test(value) ? true : 'Use the format C-000, for example C-005.'
-          }
-          const title = (context.parent as {title?: string} | undefined)?.title ?? ''
-          if (!CLAIM_WARNING_PATTERN.test(title)) return true
-          return {
-            message:
-              'This tile mentions UPI, QR, "no hardware" or "24 hours". Add its claim ID from the claims register.',
-            level: 'warning',
-          }
-        }),
+      validation: claimIdRule,
     }),
   ],
   preview: {
