@@ -271,8 +271,15 @@ const SEED = [
   })),
 ];
 
+const DRAFT_NOTE = "DRAFT copy, needs approval";
+
 function documents() {
-  return SEED.map(({ id, type, body }) => ({ _id: `drafts.${id}`, _type: type, ...body }));
+  return SEED.map(({ id, type, body }) => ({
+    _id: `drafts.${id}`,
+    _type: type,
+    draftNote: DRAFT_NOTE,
+    ...body,
+  }));
 }
 
 function claimIdsIn(value, found = []) {

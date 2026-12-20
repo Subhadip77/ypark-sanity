@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 import {richTextBlock} from '../objects/portableText'
 
 export const aboutPage = defineType({
@@ -6,6 +7,7 @@ export const aboutPage = defineType({
   title: 'About page',
   type: 'document',
   fields: [
+    draftNoteField,
     defineField({
       name: 'hero',
       title: 'Hero',

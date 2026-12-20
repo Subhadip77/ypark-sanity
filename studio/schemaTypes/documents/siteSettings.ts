@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 import {statusFields} from '../objects/statusPill'
 
 export const siteSettings = defineType({
@@ -6,6 +7,7 @@ export const siteSettings = defineType({
   title: 'Site settings',
   type: 'document',
   fields: [
+    draftNoteField,
     defineField({
       name: 'siteName',
       title: 'Site name',

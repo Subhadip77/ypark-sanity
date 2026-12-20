@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 import {simpleTextBlock} from '../objects/portableText'
 
 export const faqAppliesToOptions = [
@@ -13,6 +14,7 @@ export const faq = defineType({
   title: 'FAQ',
   type: 'document',
   fields: [
+    draftNoteField,
     defineField({
       name: 'question',
       title: 'Question',

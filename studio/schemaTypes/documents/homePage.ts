@@ -1,10 +1,12 @@
 import {defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 
 export const homePage = defineType({
   name: 'homePage',
   title: 'Home page',
   type: 'document',
   fields: [
+    draftNoteField,
     defineField({
       name: 'hero',
       title: 'Hero',

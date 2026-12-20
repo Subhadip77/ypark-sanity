@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 import {richTextBlock} from '../objects/portableText'
 
 export const post = defineType({
@@ -11,6 +12,7 @@ export const post = defineType({
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    draftNoteField,
     defineField({
       name: 'title',
       title: 'Title',

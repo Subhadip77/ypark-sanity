@@ -1,10 +1,12 @@
 import {defineField, defineType} from 'sanity'
+import {draftNoteField} from '../fields/draftNote'
 
 export const redirect = defineType({
   name: 'redirect',
   title: 'Redirect',
   type: 'document',
   fields: [
+    draftNoteField,
     defineField({
       name: 'source',
       title: 'From',
