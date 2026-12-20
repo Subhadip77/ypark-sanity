@@ -5,6 +5,11 @@ export default defineCliConfig({
     projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? "6oojj91i",
     dataset: process.env.SANITY_STUDIO_DATASET ?? "production",
   },
+  typegen: {
+    path: "../web/src/**/*.{ts,tsx}",
+    schema: ".sanity/schema.json",
+    generates: "../web/src/types/sanity.types.ts",
+  },
   deployment: {
     /**
      * Enable auto-updates for studios.
