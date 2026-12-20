@@ -9,7 +9,21 @@ export const driversPage = defineType({
       name: 'hero',
       title: 'Hero',
       type: 'heroBlock',
+      description: 'The status pill comes from Site settings. The CTA opens the waitlist.',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'whatItWillDo',
+      title: 'What it will do',
+      type: 'listSection',
+      description: 'Use "will" language: search nearby, see what is free, book, pay.',
+    }),
+    defineField({
+      name: 'waitlist',
+      title: 'Waitlist panel',
+      type: 'textSection',
+      description:
+        'Shown next to the email field. The consent line is written with the lawyer text.',
     }),
     defineField({
       name: 'faqs',

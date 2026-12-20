@@ -6,16 +6,11 @@ export const contactPage = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'heading',
-      title: 'Heading',
-      type: 'string',
+      name: 'hero',
+      title: 'Hero',
+      type: 'heroBlock',
+      description: 'The email, city and phone come from Site settings.',
       validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'intro',
-      title: 'Intro',
-      type: 'text',
-      rows: 3,
     }),
     defineField({
       name: 'consentLine',
@@ -25,13 +20,19 @@ export const contactPage = defineType({
       description: 'Shown next to the form. Links to the privacy policy.',
     }),
     defineField({
+      name: 'replyTimeNote',
+      title: 'Reply time note',
+      type: 'string',
+      description: 'Leave empty until the Owner confirms a reply time. Do not promise a time.',
+    }),
+    defineField({
       name: 'seo',
       title: 'SEO',
       type: 'seo',
     }),
   ],
   preview: {
-    select: {title: 'heading'},
+    select: {title: 'hero.headline'},
     prepare: ({title}) => ({title: title || 'Contact page'}),
   },
 })

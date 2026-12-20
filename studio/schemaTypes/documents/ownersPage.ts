@@ -9,7 +9,42 @@ export const ownersPage = defineType({
       name: 'hero',
       title: 'Hero',
       type: 'heroBlock',
+      description: 'The status pill and the default CTA come from Site settings.',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'capabilities',
+      title: 'What you can do',
+      type: 'featureGrid',
+      description: 'Only shipped features.',
+    }),
+    defineField({
+      name: 'howYouStart',
+      title: 'How you start',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'title',
+          title: 'Title',
+          type: 'string',
+          validation: (r) => r.required(),
+        }),
+        defineField({name: 'intro', title: 'Intro', type: 'text', rows: 2}),
+        defineField({
+          name: 'steps',
+          title: 'Steps',
+          type: 'array',
+          of: [{type: 'listItem'}],
+          description: 'Up to 3 steps, in the true order. Add a claim ID for any time claim.',
+          validation: (rule) => rule.max(3),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'audiences',
+      title: 'Who it is for',
+      type: 'listSection',
+      description: 'Lot owners, malls and offices, housing societies, event venues.',
     }),
     defineField({
       name: 'faqs',

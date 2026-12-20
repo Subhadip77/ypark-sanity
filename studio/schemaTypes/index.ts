@@ -18,9 +18,14 @@ import {statusPill} from './objects/statusPill'
 import {cta} from './objects/cta'
 import {heroBlock} from './objects/heroBlock'
 import {featureTile} from './objects/featureTile'
+import {featureGrid} from './objects/featureGrid'
 import {journeyStep} from './objects/journeyStep'
 import {journey} from './objects/journey'
 import {audienceTab} from './objects/audienceTab'
+import {roleColumn} from './objects/roleColumn'
+import {textSection} from './objects/textSection'
+import {listItem} from './objects/listItem'
+import {listSection} from './objects/listSection'
 import {calloutBlock} from './objects/calloutBlock'
 import {tableBlock} from './objects/tableBlock'
 import {ctaBlock} from './objects/ctaBlock'
@@ -48,9 +53,14 @@ export const schemaTypes = [
   cta,
   heroBlock,
   featureTile,
+  featureGrid,
   journeyStep,
   journey,
   audienceTab,
+  roleColumn,
+  textSection,
+  listItem,
+  listSection,
   calloutBlock,
   tableBlock,
   ctaBlock,

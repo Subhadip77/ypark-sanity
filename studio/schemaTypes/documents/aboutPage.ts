@@ -7,9 +7,9 @@ export const aboutPage = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'title',
-      title: 'Title',
-      type: 'string',
+      name: 'hero',
+      title: 'Hero',
+      type: 'heroBlock',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -17,6 +17,7 @@ export const aboutPage = defineType({
       title: 'Story',
       type: 'array',
       of: [richTextBlock],
+      description: 'Why parking, in plain words. Kolkata base.',
     }),
     defineField({
       name: 'values',
@@ -44,13 +45,14 @@ export const aboutPage = defineType({
       title: 'Team (optional)',
       type: 'array',
       of: [{type: 'reference', to: [{type: 'author'}]}],
+      description: 'Only with Owner-supplied photos and bios.',
     }),
     defineField({
       name: 'prothomAi',
       title: 'Prothom Analytica India',
       type: 'text',
       rows: 3,
-      description: 'Shown on this page as the parent company line.',
+      description: 'The parent company line.',
     }),
     defineField({
       name: 'seo',
@@ -59,7 +61,7 @@ export const aboutPage = defineType({
     }),
   ],
   preview: {
-    select: {title: 'title'},
+    select: {title: 'hero.headline'},
     prepare: ({title}) => ({title: title || 'About page'}),
   },
 })
