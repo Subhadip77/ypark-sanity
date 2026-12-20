@@ -1,0 +1,36 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+.vercel/
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sanity
+.sanity/
+sanity.types.ts.bak
+
+# Tests and tooling
+playwright-report/
+test-results/
+.lighthouseci/
+npm-debug.log*
+*.log
+*.tsbuildinfo
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Raw image sources from the image generator (keep originals outside Git; commit optimised files only)
+/raw-images/
