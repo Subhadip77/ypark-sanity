@@ -110,6 +110,7 @@
   --hairline: rgb(10 17 40 / 0.08);
   --surface: var(--color-canvas);
   --surface-ring: var(--shadow-sm);
+  --control-ring: var(--shadow-ring);
   --link: var(--color-brand-600);
 }
 [data-tone="mist"] {
@@ -122,5 +123,6 @@
   --hairline: rgb(255 255 255 / 0.1);
   --surface: var(--color-ink-800);
   --surface-ring: var(--shadow-ring-dark);
+  --control-ring: var(--shadow-ring-dark);
   --link: var(--color-brand-300);
 }

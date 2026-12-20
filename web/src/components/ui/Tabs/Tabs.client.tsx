@@ -68,7 +68,7 @@ export function Tabs({
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="relative inline-flex gap-1 rounded-sm bg-ink-900/[0.04] p-1"
+        className="relative inline-flex gap-1 rounded-sm bg-(--hairline) p-1"
       >
         {items.map((item, index) => {
           const selected = item.id === active?.id;
@@ -87,7 +87,9 @@ export function Tabs({
               onClick={() => setActiveId(item.id)}
               className={cn(
                 "relative min-h-11 rounded-xs px-4 text-small font-medium transition-colors duration-(--duration-fast) ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
-                selected ? "text-ink-900" : "text-slate-500 hover:text-ink-900",
+                selected
+                  ? "text-(--fg)"
+                  : "text-(--fg-muted) hover:text-(--fg)",
               )}
             >
               {selected ? (
@@ -99,7 +101,7 @@ export function Tabs({
                     damping: 26,
                     mass: 1,
                   }}
-                  className="absolute inset-0 rounded-xs bg-white shadow-ring"
+                  className="absolute inset-0 rounded-xs bg-(--surface) shadow-(--surface-ring)"
                   aria-hidden="true"
                 />
               ) : null}

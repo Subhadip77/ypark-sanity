@@ -61,6 +61,7 @@ export function HeaderBar({
   const [mobileLoaded, setMobileLoaded] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -181,9 +182,10 @@ export function HeaderBar({
           </div>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={mobileOpen}
-            aria-controls={mobileId}
+            aria-controls={mobileOpen ? mobileId : undefined}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => {
               setMobileLoaded(true);
@@ -206,6 +208,7 @@ export function HeaderBar({
           navLinks={navLinks}
           primaryCta={primaryCta}
           secondaryCta={secondaryCta}
+          triggerRef={menuButtonRef}
           id={mobileId}
         />
       ) : null}

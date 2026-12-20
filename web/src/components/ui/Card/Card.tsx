@@ -21,7 +21,7 @@ export function Card({
         "relative bg-(--surface) text-(--fg) shadow-(--surface-ring)",
         size === "lg" ? "rounded-lg p-6" : "rounded-md p-5",
         interactive &&
-          "transition-colors duration-(--duration-base) ease-standard hover:bg-(--surface)",
+          "transition-shadow duration-(--duration-base) ease-standard focus-within:shadow-md hover:shadow-md",
         className,
       )}
       {...props}
