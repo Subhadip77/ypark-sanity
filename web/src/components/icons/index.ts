@@ -3,6 +3,7 @@ export { Building } from "./Building";
 export { Car } from "./Car";
 export { ChartUp } from "./ChartUp";
 export { Check } from "./Check";
+export { ChevronDown } from "./ChevronDown";
 export { Clock } from "./Clock";
 export { Close } from "./Close";
 export { MapPin } from "./MapPin";

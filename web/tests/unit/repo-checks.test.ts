@@ -4,6 +4,7 @@ import { findTokenViolations } from "../../../scripts/check-tokens.mjs";
 import { findClaimProblems } from "../../../scripts/check-claims.mjs";
 import {
   findImageProblems,
+  findRenderedPlaceholders,
   MAX_IMAGE_BYTES,
 } from "../../../scripts/check-images.mjs";
 
@@ -80,5 +81,25 @@ describe("check-images", () => {
         register,
       ),
     ).toHaveLength(1);
+  });
+
+  it("blocks rendered placeholders outside the style guide unless the env flag allows them", () => {
+    const files = [
+      {
+        path: "web/src/app/%5Fdesign/sections/MockupsSection.tsx",
+        text: "<PlaceholderImage width={800} height={600} />",
+      },
+      {
+        path: "web/src/components/ui/PlaceholderImage/PlaceholderImage.tsx",
+        text: "export function PlaceholderImage() {}",
+      },
+      {
+        path: "web/src/app/page.tsx",
+        text: "<PlaceholderImage width={800} height={600} />",
+      },
+    ];
+    expect(findRenderedPlaceholders(files, true)).toEqual([]);
+    expect(findRenderedPlaceholders(files.slice(0, 2), false)).toEqual([]);
+    expect(findRenderedPlaceholders([files[2]], false)).toHaveLength(1);
   });
 });

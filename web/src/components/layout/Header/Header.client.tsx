@@ -8,7 +8,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { Close, Menu } from "@/components/icons";
+import { ChevronDown, Close, Menu } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/layout/Wordmark";
@@ -117,8 +117,7 @@ export function HeaderBar({
                 ref={triggerRef}
                 type="button"
                 aria-expanded={solutionsOpen}
-                aria-controls={solutionsId}
-                aria-haspopup="true"
+                aria-controls={solutionsOpen ? solutionsId : undefined}
                 onClick={() => {
                   setSolutionsLoaded(true);
                   setSolutionsOpen((open) => !open);
@@ -132,15 +131,13 @@ export function HeaderBar({
                 )}
               >
                 Solutions
-                <span
-                  aria-hidden="true"
+                <ChevronDown
+                  size={20}
                   className={cn(
-                    "transition-transform",
+                    "transition-transform duration-(--duration-base) ease-standard",
                     solutionsOpen && "rotate-180",
                   )}
-                >
-                  ▾
-                </span>
+                />
               </button>
               {navLinks.map((link) => (
                 <a
