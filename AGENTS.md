@@ -81,7 +81,7 @@ Text, images, FAQs, blog posts, legal pages and product status are edited in San
 Phase approved, branch reviewed and merged by a human, CI green, preview deployment checked at 375 px and 1280 px, accessibility and SEO checks pass, claims and image registers updated, change log written, no placeholder text, no console errors.
 
 ## 10. Current state (update with every release)
-- Status: P0 bootstrap done on `feat/P0-bootstrap` (draft for review): web and studio packages build, repo checks and CI wired. Next step after P0 merge: P1 (`docs/09-build-plan.md`).
+- Status: P1 design system and shell done on `feat/P1-design-system` (branched from `feat/P0-bootstrap`; draft for review): tokens, UI primitives, layout shell, icons, motion helpers, coded mockups and `/_design` living style guide. Next step after P0/P1 merge: P2 Sanity (`docs/09-build-plan.md`).
 - Open decisions are listed in `docs/decisions.md` (hosting, logo and brand blue, lead storage, analytics, blog cadence, image tool).
 - Images: the Owner generates images outside this repo from `docs/08-image-prompt-library.md`. Until a file arrives, use the placeholder system described there. Never generate or download substitute images yourself.
 

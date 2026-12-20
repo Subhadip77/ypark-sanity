@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center p-8">
+    <main id="main" className="flex flex-1 items-center justify-center p-8">
       <h1 className="text-4xl font-semibold tracking-tight">YPark</h1>
     </main>
   );
