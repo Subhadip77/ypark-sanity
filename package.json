@@ -1,0 +1,19 @@
+{
+  "name": "ypark-website",
+  "private": true,
+  "description": "YPark website: web/ (Next.js) and studio/ (Sanity Studio) packages. No workspaces; scripts delegate per package.",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web run start",
+    "lint": "npm --prefix web run lint && npm --prefix studio run lint",
+    "typecheck": "npm --prefix web run typecheck && npm --prefix studio run typecheck",
+    "test": "npm --prefix web run test",
+    "test:e2e": "npm --prefix web run test:e2e",
+    "check": "node scripts/check-placeholders.mjs && node scripts/check-tokens.mjs && node scripts/check-images.mjs && node scripts/check-claims.mjs",
+    "typegen": "npm --prefix studio run typegen"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

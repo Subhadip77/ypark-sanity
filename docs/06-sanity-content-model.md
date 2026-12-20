@@ -2,7 +2,7 @@
 
 ## 1. Approach
 - **Structured singleton documents per key page, not a free-form page builder.** The design depends on precise layouts. A drag-and-drop builder invites inconsistent, template-looking pages. Editors change words, images, FAQs, posts and product status. Layout changes go through code.
-- Studio is embedded at `/studio` (same repo, same deploy). Dataset `production`; a `development` dataset for local work.
+- Studio lives in the `studio/` package of the monorepo and is deployed separately with `sanity deploy` (D-18), not embedded inside the web app. Dataset `production`; a `development` dataset for local work. Config reads `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` (see `studio/.env.example`).
 - All schema is TypeScript (`defineType`, `defineField`). Generate types with `sanity typegen` into `src/types/sanity.types.ts` and use typed GROQ via `defineQuery`.
 - Every user-facing string that is marketing copy comes from Sanity. Fixed UI strings (button labels like "Send message", form errors, nav labels) live in `siteSettings` or in a small `ui-strings.ts` file.
 

@@ -23,7 +23,7 @@
 | Framework | Next.js, App Router, TypeScript strict | Server Components keep JS small; strong SEO primitives; first-class Vercel hosting |
 | Styling | Tailwind CSS v4 with tokens in CSS (`@theme`) | One token file, no config drift, tiny output |
 | Animation | `motion` (Motion for React, import from `motion/react`) plus CSS animations | Springs, layout animation, scroll-linked values. CSS for anything that must not depend on JS |
-| CMS | Sanity (hosted content lake) with Studio embedded in the app at `/studio` | One repo, one deploy. Typed content, live preview, visual editing, generous free tier |
+| CMS | Sanity (hosted content lake) with Studio in the `studio/` package, deployed standalone (`sanity deploy`, D-18) | One repo. Typed content, live preview, visual editing, generous free tier. See the monorepo note in doc 03 |
 | Data fetch | `next-sanity` with `sanityFetch` and cache tags; GROQ queries typed by `sanity typegen` | Publish in Studio, page updates in seconds via webhook revalidation |
 | Forms | Server route `/api/lead`, Zod, Cloudflare Turnstile, Upstash rate limit | No third-party form widget; spam control; own the data |
 | Lead storage | Postgres (recommended: Neon) plus email through Resend (D-11) | Email can fail. A table cannot silently lose a lead. Do not store leads in Sanity |
@@ -40,7 +40,7 @@
 ## 3. Rendering strategy
 - Marketing pages: statically generated, revalidated on demand by tag (`page:home`, `post:<slug>`, `settings`). No time-based revalidation needed.
 - Blog index and category pages: static with tags `posts`, `category:<slug>`.
-- `/studio`, `/api/*`: dynamic, `noindex`.
+- `/api/*`: dynamic, `noindex`. The Studio lives in the separate `studio/` package (D-18), protected by Sanity login; preview deployments send `X-Robots-Tag: noindex` (set in `web/next.config.ts`).
 - Draft mode (preview in Studio): enabled by `/api/draft-mode/enable` using Sanity's presentation tool. Draft fetches use the viewer token and bypass cache.
 - Sitemap and robots generated in code from Sanity content. Studio and API excluded.
 

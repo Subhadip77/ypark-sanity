@@ -32,17 +32,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+          cache-dependency-path: |
+            web/package-lock.json
+            studio/package-lock.json
+      # Two independent packages, no npm workspaces: install each from its own lockfile.
+      - run: npm ci --prefix web
+      - run: npm ci --prefix studio
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run test --if-present
+      - run: npm run test
       - run: npm run check
+      - name: Audit web dependencies (high severity blocks)
+        run: npm audit --prefix web --audit-level=high
+      # Sanity 7.1.0 pulls two high advisories in transitive js-yaml / smol-toml with no non-breaking fix;
+      # report them without failing CI until Sanity ships an update.
+      - name: Audit studio dependencies (report only)
+        continue-on-error: true
+        run: npm audit --prefix studio --audit-level=high
       - name: Production build (dummy public env, no secrets)
         env:
           NEXT_PUBLIC_SITE_URL: https://ypark.in
-          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID || 'ci-placeholder' }}
           NEXT_PUBLIC_SANITY_DATASET: production
           NEXT_PUBLIC_SANITY_API_VERSION: "2026-01-01"
         run: npm run build
